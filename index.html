@@ -1,1 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Studio | 未来をデザインするクリエイティブカンパニー</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans JP & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-primary-100 selection:text-primary-700">
 
+    <!-- ヘッダー / ナビゲーションバー -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- ロゴ -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <div class="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:bg-primary-700 transition-colors">
+                        N
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Nexus Studio</span>
+                </a>
+
+                <!-- デスクトップナビゲーション -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition-colors">特徴・サービス</a>
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition-colors">私たちについて</a>
+                    <a href="#contact" class="px-5 py-2.5 text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-full shadow-sm hover:shadow transition-all">
+                        お問い合わせ
+                    </a>
+                </nav>
+
+                <!-- モバイルメニューボタン -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="メニューを開く">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- モバイルナビゲーションドロワー -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#features" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary-600">特徴・サービス</a>
+                <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary-600">私たちについて</a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white bg-primary-600 hover:bg-primary-700 text-center mt-2">お問い合わせ</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+            <!-- 背景装飾グラデーション -->
+            <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary-100/70 via-slate-50 to-white"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-primary-50 text-primary-700 border border-primary-100 mb-6">
+                    次世代のデジタル体験を共創する
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-tight max-w-4xl mx-auto mb-6">
+                    アイデアを形にし、<br class="hidden sm:inline">ビジネスの可能性を広げる
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    洗練されたデザインと確かな技術力で、お客様の課題を解決する最適なデジタルソリューションを提供します。
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        無料相談をはじめる
+                    </a>
+                    <a href="#features" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-full shadow-sm transition-all">
+                        サービスを見る
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特徴・サービス紹介セクション (3カラムカード) -->
+        <section id="features" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-sm font-semibold text-primary-600 uppercase tracking-wider mb-2">Services</h2>
+                    <p class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">特徴・サービス</p>
+                    <p class="text-slate-600">戦略立案からデザイン、開発、運用まで一貫したサポート体制でお客様のプロジェクトを成功へ導きます。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- カード 1 -->
+                    <div class="group bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:border-primary-100 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">UI/UXデザイン</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            ユーザー視点に立った直感的で美しいインターフェースを設計。ブランド価値を高め、使い心地の良さを追求します。
+                        </p>
+                    </div>
+
+                    <!-- カード 2 -->
+                    <div class="group bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:border-primary-100 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Web・アプリ開発</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            最新のフロントエンド・バックエンド技術を活用し、高速でセキュア、かつ拡張性の高いシステムを構築します。
+                        </p>
+                    </div>
+
+                    <!-- カード 3 -->
+                    <div class="group bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:border-primary-100 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">グロース・運用支援</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            公開後のデータ分析や継続的な改善提案を通じて、長期的なビジネスの成長とコンバージョン向上を支援します。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 私たちについて (About) セクション -->
+        <section id="about" class="py-20 lg:py-28 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <!-- ビジュアル画像（プレースホルダー & フォールバック付き） -->
+                    <div class="relative">
+                        <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg bg-slate-200">
+                            <img 
+                                src="https://placehold.co/800x600/e0e7ff/4338ca?text=Nexus+Studio+Team" 
+                                alt="Nexus Studioのチームミーティングの様子" 
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x600/cbd5e1/475569?text=About+Us';"
+                            >
+                        </div>
+                        <!-- 実績バッジ -->
+                        <div class="hidden sm:block absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100">
+                            <p class="text-3xl font-bold text-primary-600">120+</p>
+                            <p class="text-sm font-medium text-slate-600 mt-1">累計プロジェクト実績</p>
+                        </div>
+                    </div>
+
+                    <!-- テキストコンテンツ -->
+                    <div>
+                        <h2 class="text-sm font-semibold text-primary-600 uppercase tracking-wider mb-2">About Us</h2>
+                        <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-6">
+                            人とテクノロジーの架け橋になる
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            私たちは、デザインとエンジニアリングの力を融合させ、社会に新しい価値を生み出すクリエイティブチームです。単なる制作会社にとどまらず、お客様のビジネスパートナーとして課題の本質に向き合います。
+                        </p>
+                        <p class="text-slate-600 leading-relaxed mb-8">
+                            スピード感と丁寧なコミュニケーションを大切にし、変化の激しいデジタル市場において柔軟かつ最適なアプローチを提案し続けています。
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 pt-6 border-t border-slate-200">
+                            <div>
+                                <p class="text-2xl font-bold text-slate-900">98%</p>
+                                <p class="text-sm text-slate-600 mt-1">クライアント継続率</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-slate-900">10年+</p>
+                                <p class="text-sm text-slate-600 mt-1">業界での実務経験</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- お問い合わせフォームセクション -->
+        <section id="contact" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-sm font-semibold text-primary-600 uppercase tracking-wider mb-2">Contact</h2>
+                    <p class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">お問い合わせ</p>
+                    <p class="text-slate-600">新規プロジェクトのご相談やサービスに関するご質問など、お気軽にお問い合わせください。</p>
+                </div>
+
+                <!-- フォーム本体 -->
+                <form id="contact-form" class="bg-slate-50 p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-700 mb-2">お名前 <span class="text-rose-500">*</span></label>
+                            <input type="text" id="name" name="name" required placeholder="山田 太郎"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-shadow">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-2">メールアドレス <span class="text-rose-500">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="taro@example.com"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-shadow">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-slate-700 mb-2">件名</label>
+                        <input type="text" id="subject" name="subject" placeholder="Webサイト制作のご相談"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-shadow">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-slate-700 mb-2">お問い合わせ内容 <span class="text-rose-500">*</span></label>
+                        <textarea id="message" name="message" rows="5" required placeholder="ご相談内容をご記入ください。"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-shadow resize-y"></textarea>
+                    </div>
+
+                    <!-- 送信完了・エラーメッセージ表示ボックス -->
+                    <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+                    <div class="text-center pt-2">
+                        <button type="submit" id="submit-btn"
+                            class="w-full sm:w-auto px-10 py-4 text-base font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-full shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                            メッセージを送信する
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-900 text-slate-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold text-sm">
+                        N
+                    </div>
+                    <span class="font-bold text-lg text-white">Nexus Studio</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#features" class="hover:text-white transition-colors">特徴・サービス</a>
+                    <a href="#about" class="hover:text-white transition-colors">私たちについて</a>
+                    <a href="#contact" class="hover:text-white transition-colors">お問い合わせ</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-800 text-center text-sm">
+                <p>&copy; <span id="current-year">20XX</span>このサイトはフィクションです</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- インタラクション用JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // フッターの西暦を自動設定
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // モバイルメニューの開閉制御
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+
+            // モバイルメニュー内のリンクをクリックしたら自動で閉じる
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // お問い合わせフォーム送信ハンドラ（alertを使わずUI上にメッセージを表示）
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+            const submitBtn = document.getElementById('submit-btn');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // 送信中状態に変更
+                submitBtn.disabled = true;
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = '送信中...';
+                submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+                // 非同期送信のシミュレーション
+                setTimeout(() => {
+                    // 完了メッセージの表示
+                    formFeedback.textContent = 'お問い合わせありがとうございます。メッセージは正常に送信されました。担当者より折り返しご連絡いたします。';
+                    formFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 block';
+
+                    // フォームをリセット
+                    contactForm.reset();
+
+                    // ボタンを元の状態に戻す
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                    submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
